@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maha Tech Mahi - Interactive</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f4; margin-top: 50px; }
+        .container { background: white; padding: 30px; width: 350px; margin: auto; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        input { padding: 10px; width: 80%; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>👋 Welcome to <b>MahaTechMahi </b> </h1>
+			<h2>Sharing My Learning Journey</h2>
+		
+        
+        <input type="text" id="nameInput" placeholder="Enter your name here...">
+        
+        <button onclick="sendNameToJava()">Send Name</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function sendNameToJava() {
+            // 1. Get the name from the box
+            let name = document.getElementById("nameInput").value;
+
+            // 2. Check if box is empty
+            if(name === "") {
+                alert("Please enter a name!");
+                return;
+            }
+
+            // 3. Send it to Java (Port 8081)
+            // We use ?name=... to attach the data to the URL
+            fetch('/greet?name=' + name)
+                .then(response => response.text())
+                .then(data => {
+                    // 4. Show the reply from Java
+                    document.getElementById("result").innerText = data;
+                })
+                .catch(error => {
+                    document.getElementById("result").innerText = "Error: Is the server running?";
+                    document.getElementById("result").style.color = "red";
+                });
+        }
+    </script> 
+
+</body>
+</html>
